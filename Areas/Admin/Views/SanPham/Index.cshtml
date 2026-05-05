@@ -1,0 +1,91 @@
+@model IEnumerable<Lap3girl.Models.SanPham>
+
+@{
+    ViewData["Title"] = "Quản Lý Sản Phẩm - Lap 3 Girl";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4 text-primary fw-bold">QUẢN LÝ SẢN PHẨM</h1>
+    
+    <div class="card mb-4 shadow border-0">
+        <div class="card-header d-flex justify-content-between align-items-center bg-dark text-white py-3">
+            <span class="fs-5"><i class="bi bi-laptop me-2"></i>Danh sách máy tính trong kho</span>
+            @* Sửa đường dẫn thêm mới chuẩn Area *@
+            <a asp-area="Admin" asp-controller="SanPham" asp-action="Create" class="btn btn-primary shadow-sm">
+                <i class="bi bi-plus-circle me-1"></i>Thêm sản phẩm mới
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr class="text-secondary">
+                            <th style="width: 100px;">Hình ảnh</th>
+                            <th>Tên máy tính</th>
+                            <th>Giá bán</th>
+                            <th>Số lượng</th>
+                            <th>Danh mục</th>
+                            <th class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.HinhAnh)) 
+                                    {
+                                        @* Dùng @Url.Content để đảm bảo đường dẫn luôn đúng bất kể đứng ở đâu *@
+                                        <img src="@Url.Content("~/" + item.HinhAnh)" 
+                                             class="rounded border shadow-sm" 
+                                             style="width:70px; height:50px; object-fit: contain; background: #f8f9fa;" 
+                                             onerror="this.src='/images/no-image.png'" />
+                                    } 
+                                    else 
+                                    {
+                                        <img src="~/images/no-image.png" class="rounded border" style="width:70px;" />
+                                    }
+                                </td>
+                                <td class="fw-bold text-dark">@item.TenSanPham</td>
+                                <td class="text-danger fw-bold">@item.GiaBan.ToString("N0") ₫</td>
+                                <td>
+                                    @if(item.SoLuongTon > 10) {
+                                        <span class="badge bg-success-subtle text-success border border-success">Còn hàng (@item.SoLuongTon)</span>
+                                    } else if (item.SoLuongTon > 0) {
+                                        <span class="badge bg-warning-subtle text-warning border border-warning">Sắp hết (@item.SoLuongTon)</span>
+                                    } else {
+                                        <span class="badge bg-danger-subtle text-danger border border-danger">Hết hàng</span>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">
+                                        @* Nếu không hiện tên, má nhớ kiểm tra .Include() ở Controller nhé! *@
+                                        @(item.DanhMuc?.TenDanhMuc ?? "Chưa phân loại")
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group shadow-sm">
+                                        @* Sửa triệt để lỗi 404 bằng cách chỉ định rõ Area và Controller *@
+                                        <a asp-area="Admin" asp-controller="SanPham" asp-action="Edit" asp-route-id="@item.Id" 
+                                           class="btn btn-sm btn-outline-warning" title="Sửa">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a asp-area="Admin" asp-controller="SanPham" asp-action="Details" asp-route-id="@item.Id" 
+                                           class="btn btn-sm btn-outline-info mx-1" title="Xem">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-area="Admin" asp-controller="SanPham" asp-action="Delete" asp-route-id="@item.Id" 
+                                           class="btn btn-sm btn-outline-danger" title="Xóa">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+@model ChiTietDonHang
+
+@{
+    ViewData["Title"] = "Sửa Đơn Hàng";
+    Layout = "_LayoutAdmin";
+}
+
+<h1>Sửa đơn hàng</h1>
+
+<h4>Chi tiết đơn hàng</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="DonHangId" class="control-label"></label>
+                <select asp-for="DonHangId" class="form-control" asp-items="ViewBag.DonHangId"></select>
+                <span asp-validation-for="DonHangId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SanPhamId" class="control-label"></label>
+                <select asp-for="SanPhamId" class="form-control" asp-items="ViewBag.SanPhamId"></select>
+                <span asp-validation-for="SanPhamId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SoLuongMua" class="control-label"></label>
+                <input asp-for="SoLuongMua" class="form-control" />
+                <span asp-validation-for="SoLuongMua" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="GiaTaiThoiDiemMua" class="control-label"></label>
+                <input asp-for="GiaTaiThoiDiemMua" class="form-control" />
+                <span asp-validation-for="GiaTaiThoiDiemMua" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Quay lại</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

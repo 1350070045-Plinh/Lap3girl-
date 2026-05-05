@@ -1,0 +1,106 @@
+@model IEnumerable<Lap3girl.Models.DonHang>
+
+@{
+    ViewData["Title"] = "Quản Lý Doanh Thu";
+    Layout = "_LayoutAdmin";
+    // Tính toán số liệu thống kê nhanh
+    var tongDoanhThu = Model.Sum(d => d.TongTien);
+    var soDonHang = Model.Count();
+    var donThanhCong = Model.Count(d => d.TrangThai == "Đã thanh toán" || d.TrangThai == "Hoàn thành");
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4 fw-bold text-primary">QUẢN LÝ DOANH THU</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="/Admin/Dashboard">Dashboard</a></li>
+        <li class="breadcrumb-item active">Đơn hàng</li>
+    </ol>
+
+    <div class="row mb-4">
+        <div class="col-xl-4 col-md-6">
+            <div class="card bg-primary text-white mb-4 shadow">
+                <div class="card-body">
+                    <div class="small text-white-50">TỔNG DOANH THU</div>
+                    <div class="display-6 fw-bold">@tongDoanhThu.ToString("N0") ₫</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-md-6">
+            <div class="card bg-success text-white mb-4 shadow">
+                <div class="card-body">
+                    <div class="small text-white-50">TỔNG ĐƠN HÀNG</div>
+                    <div class="display-6 fw-bold">@soDonHang đơn</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-md-6">
+            <div class="card bg-warning text-white mb-4 shadow">
+                <div class="card-body">
+                    <div class="small text-white-50">ĐƠN THÀNH CÔNG</div>
+                    <div class="display-6 fw-bold">@donThanhCong đơn</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4 shadow border-0">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+            <div>
+                <i class="bi bi-table me-1"></i>
+                Danh sách giao dịch gần đây
+            </div>
+            <a asp-action="Create" class="btn btn-primary btn-sm rounded-pill px-3">
+                <i class="bi bi-plus-circle me-1"></i>Tạo đơn mới
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" id="datatablesSimple">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Ngày đặt</th>
+                            <th>Khách hàng</th>
+                            <th>Trạng thái</th>
+                            <th class="text-end">Tổng tiền</th>
+                            <th class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold text-secondary">#@item.Id</td>
+                                <td>@item.NgayDatHang.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>
+                                    <div class="fw-bold">@item.HoTen</div>
+                                    <small class="text-muted">@item.SoDienThoai</small>
+                                </td>
+                                <td>
+                                    @if (item.TrangThai == "Hoàn thành" || item.TrangThai == "Đã thanh toán")
+                                    {
+                                        <span class="badge bg-success-subtle text-success border border-success px-3">@item.TrangThai</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning-subtle text-warning border border-warning px-3">@item.TrangThai</span>
+                                    }
+                                </td>
+                                <td class="text-end fw-bold text-danger">
+                                    @item.TongTien.ToString("N0") ₫
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning" title="Sửa"><i class="bi bi-pencil"></i></a>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info mx-1" title="Xem"><i class="bi bi-eye"></i></a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" title="Xóa"><i class="bi bi-trash"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

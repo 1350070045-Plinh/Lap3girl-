@@ -1,0 +1,108 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+.banner-title {
+    color: #de398eda; /* Đổi thành màu đỏ rực */
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(233, 210, 221, 0.856);
+}
+/* 1. Áp dụng cho toàn bộ văn bản trên web */
+body {
+    font-family: 'Montserrat', sans-serif; /* Font Montserrat nhìn hiện đại hơn Roboto */
+    font-size: 16px;
+    color: #2c3e50; /* Màu xanh đen xám nhìn chuyên nghiệp hơn màu đen thuần */
+    line-height: 1.6;
+}
+
+/* 2. Chỉnh cho tên cửa hàng LAP 3 GIRL (Sửa lỗi bị mờ trong ảnh của bạn) */
+.navbar-brand, .display-3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; /* Rất đậm */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 3. Chỉnh cho Tiêu đề sản phẩm nổi bật (Giống CellphoneS) */
+h2, .product-name {
+    font-weight: 700;
+    color: #333;
+}
+
+/* 4. Font cho giá tiền (Cần rõ ràng, dễ đọc) */
+.price {
+    font-family: 'Roboto', sans-serif; /* Roboto số nhìn rất đẹp và gọn */
+    font-weight: 700;
+    color: #ed3085;
+}
+/* Chỉnh chữ LAP 3 GIRL ở Header */
+.navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800 !important;
+    color: #de20a2 !important; /* Màu hồng */
+    text-transform: uppercase;
+}
+
+/* Chỉnh chữ LAP 3 GIRL to giữa trang chủ */
+h1.display-3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    letter-spacing: -1px;
+    /* Hiệu ứng màu gradient */
+    background: #ff00cc; /* Màu dự phòng nếu trình duyệt cũ */
+    background: linear-gradient(to right, #ff00cc, #ffcc00);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    display: inline-block; /* Quan trọng để nhận diện đúng khối chữ */
+    margin-bottom: 20px;
+}
+
+/* Chỉnh cho nút Mua Ngay bấm được và đẹp hơn */
+.btn-mua-ngay {
+    background-color: #ff00cc;
+    color: white !important;
+    padding: 12px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    position: relative; /* Đảm bảo nút nằm trên cùng để bấm được */
+    z-index: 10;
+}
+
+.btn-mua-ngay:hover {
+    background-color: #d600ab;
+    transform: scale(1.05);
+}

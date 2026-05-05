@@ -1,0 +1,101 @@
+@{
+    ViewData["Title"] = "Giới thiệu - Lap 3 Girl";
+}
+
+<style>
+    /* Hiệu ứng cho Banner */
+    .banner-container {
+        position: relative;
+        overflow: hidden;
+        max-height: 500px;
+    }
+    .banner-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.14); /* Làm tối ảnh một chút để nổi chữ */
+    }
+    .banner-text h1 {
+        font-weight: 900;
+        letter-spacing: 2px;
+        text-shadow: 2px 2px 4px rgba(205, 89, 166, 0.48);
+    }
+
+    /* Nút mua sắm kiểu mới */
+    .btn-mua-ngay {
+        display: inline-block;
+        padding: 12px 35px;
+        background-color: #c01ea0;
+        color: white;
+        text-decoration: none;
+        border-radius: 30px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        border: 2px solid #c01ea0;
+    }
+    .btn-mua-ngay:hover {
+        background-color: transparent;
+        color: #c01ea0;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(192, 30, 160, 0.3);
+    }
+
+    /* Phần nội dung giới thiệu */
+    .about-section {
+        padding: 60px 0;
+        background-color: #e3a8c9;
+    }
+    .feature-box {
+        text-align: center;
+        padding: 20px;
+        transition: 0.3s;
+    }
+    .feature-box i {
+        font-size: 40px;
+        color: #e6b0db;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="container-fluid p-0">
+    <div class="banner-container">
+        <img src="@Url.Content("~/images/Lap3girl.jpg")" class="w-100" alt="Banner" style="object-fit: cover; height: 500px;">
+        <div class="banner-overlay"></div>
+        <div class="position-absolute top-50 start-50 translate-middle text-center text-white banner-text w-100">
+            <h1 class="display-3" style="color: #c01ea0; font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif; font-weight: 850; text-transform: uppercase; letter-spacing: -0.5px;">
+     LAP 3 GIRL 
+</h1>
+            <p class="lead fs-3 fw-light shadow-sm">Hệ thống bán lẻ Laptop uy tín - Tận tâm - Chất lượng</p>
+            <div class="mt-4">
+                <a asp-controller="Home" asp-action="Shop" class="btn-mua-ngay">
+                    MUA SẮM NGAY <i class="bi bi-cart-fill ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="about-section">
+    <div class="container text-center">
+        <h2 class="mb-5 fw-bold" style="color: #333;">TẠI SAO CHỌN CHÚNG TÔI?</h2>
+        <div class="row">
+            <div class="col-md-4 feature-box">
+                <i class="bi bi-patch-check"></i>
+                <h4>Hàng Chính Hãng</h4>
+                <p class="text-muted">Cam kết 100% sản phẩm nhập khẩu chính ngạch, đầy đủ hóa đơn chứng từ.</p>
+            </div>
+            <div class="col-md-4 feature-box">
+                <i class="bi bi-shield-lock"></i>
+                <h4>Bảo Hành Uy Tín</h4>
+                <p class="text-muted">Chế độ bảo hành lên tới 24 tháng, lỗi 1 đổi 1 trong vòng 30 ngày đầu.</p>
+            </div>
+            <div class="col-md-4 feature-box">
+                <i class="bi bi-truck"></i>
+                <h4>Giao Hàng Siêu Tốc</h4>
+                <p class="text-muted">Miễn phí giao hàng nội thành, hỗ trợ Ship COD toàn quốc an toàn.</p>
+            </div>
+        </div>
+    </div>
+</section>

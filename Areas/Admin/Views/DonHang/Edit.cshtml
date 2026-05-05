@@ -1,0 +1,86 @@
+@model Lap3girl.Models.DonHang
+
+@{
+    ViewData["Title"] = "Sửa Đơn Hàng";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="container-fluid">
+    <h1 class="mt-4">Quản lý đơn hàng</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a asp-action="Index">Danh sách đơn hàng</a></li>
+        <li class="breadcrumb-item active">Sửa đơn hàng</li>
+    </ol>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-edit me-1"></i>
+            Thông tin chi tiết đơn hàng #@Model.Id
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="form-group mb-3">
+                            <label asp-for="NguoiDungId" class="control-label">Tài khoản đặt hàng</label>
+                            <select asp-for="NguoiDungId" class="form-control" asp-items="ViewBag.NguoiDungId"></select>
+                            <span asp-validation-for="NguoiDungId" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="HoTen" class="control-label">Họ tên người nhận</label>
+                            <input asp-for="HoTen" class="form-control" placeholder="Nhập họ tên khách hàng..." />
+                            <span asp-validation-for="HoTen" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="SoDienThoai" class="control-label">Số điện thoại</label>
+                            <input asp-for="SoDienThoai" class="form-control" placeholder="Nhập số điện thoại..." />
+                            <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="DiaChi" class="control-label">Địa chỉ nhận hàng</label>
+                            <textarea asp-for="DiaChi" class="form-control" rows="2"></textarea>
+                            <span asp-validation-for="DiaChi" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="NgayDatHang" class="control-label">Ngày đặt hàng</label>
+                            <input asp-for="NgayDatHang" class="form-control" />
+                            <span asp-validation-for="NgayDatHang" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="TongTien" class="control-label">Tổng số tiền (VNĐ)</label>
+                            <input asp-for="TongTien" class="form-control" readonly style="background-color: #e9ecef;" />
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="TrangThai" class="control-label">Trạng thái đơn hàng</label>
+                            <select asp-for="TrangThai" class="form-control">
+                                <option value="Chờ xác nhận">Chờ xác nhận</option>
+                                <option value="Đang giao">Đang giao</option>
+                                <option value="Đã hoàn thành">Đã hoàn thành</option>
+                                <option value="Đã hủy">Đã hủy</option>
+                            </select>
+                            <span asp-validation-for="TrangThai" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Lưu thay đổi</button>
+                            <a asp-action="Index" class="btn btn-secondary">Hủy bỏ</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

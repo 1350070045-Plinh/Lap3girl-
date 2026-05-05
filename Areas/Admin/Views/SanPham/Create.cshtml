@@ -1,0 +1,128 @@
+@model Lap3girl.Models.SanPham
+
+@{ 
+    ViewData["Title"] = "Tạo sản phẩm";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4 text-primary">Tạo Sản Phẩm Mới</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="/Admin/Dashboard">Dashboard</a></li>
+        <li class="breadcrumb-item active">Sản phẩm</li>
+    </ol>
+
+    <div class="card shadow mb-4">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-plus-circle me-1"></i> Thông tin máy tính</span>
+            <span class="badge bg-primary">Dữ liệu mới</span>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="form-group mb-3">
+                            <label asp-for="TenSanPham" class="control-label fw-bold text-primary">Tên máy tính</label>
+                            <input asp-for="TenSanPham" class="form-control form-control-lg border-primary" placeholder="Ví dụ: MacBook Air M3 2024" />
+                            <span asp-validation-for="TenSanPham" class="text-danger"></span>
+                        </div>
+
+                        <div class="p-3 border rounded bg-light mb-3">
+                            <h6 class="fw-bold mb-3"><i class="bi bi-cpu me-2"></i>Cấu hình chi tiết</h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="CardDoHoa" class="small fw-bold">Card đồ họa (GPU)</label>
+                                    <input asp-for="CardDoHoa" class="form-control" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="DungLuongRam" class="small fw-bold">Dung lượng RAM</label>
+                                    <input asp-for="DungLuongRam" class="form-control" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="O_Cung" class="small fw-bold">Ổ cứng (SSD/HDD)</label>
+                                    <input asp-for="O_Cung" class="form-control" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="KichThuocManHinh" class="small fw-bold">Kích thước màn hình</label>
+                                    <input asp-for="KichThuocManHinh" class="form-control" />
+                                </div>
+                                <div class="col-12">
+                                    <label asp-for="CongNgheManHinh" class="small fw-bold">Công nghệ màn hình & Pin</label>
+                                    <textarea asp-for="CongNgheManHinh" class="form-control" rows="2"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="GiaBan" class="control-label fw-bold">Giá bán (VND)</label>
+                                    <div class="input-group">
+                                        <input asp-for="GiaBan" type="number" class="form-control fw-bold text-danger" />
+                                        <span class="input-group-text bg-danger text-white">₫</span>
+                                    </div>
+                                    <span asp-validation-for="GiaBan" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="SoLuongTon" class="control-label fw-bold">Số lượng tồn</label>
+                                    <input asp-for="SoLuongTon" type="number" class="form-control" />
+                                    <span asp-validation-for="SoLuongTon" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 border-start">
+                        <div class="form-group mb-3 text-center">
+                            <label class="control-label fw-bold d-block text-start">Hình ảnh sản phẩm</label>
+                            <div class="input-group mb-2">
+                                <label class="input-group-text" for="fileAnh"><i class="bi bi-image"></i></label>
+                                <input type="file" name="fileAnh" id="fileAnh" class="form-control" accept="image/*" onchange="previewImage(this);" />
+                            </div>
+                            
+                            <div class="mt-2 border rounded p-2 shadow-sm bg-white">
+                                <img id="preview" src="/images/no-image.png" style="max-width: 100%; height: 250px; object-fit: contain;" 
+                                     onerror="this.src='https://placehold.co/400x300?text=No+Image'"/>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="DanhMucId" class="control-label fw-bold">Phân loại danh mục</label>
+                            <select asp-for="DanhMucId" class="form-select border-primary shadow-sm" asp-items="ViewBag.DanhMucId">
+                                <option value="">-- Chọn danh mục --</option>
+                            </select>
+                            <span asp-validation-for="DanhMucId" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <hr />
+                <div class="form-group mt-4 text-end">
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4 me-2">Hủy bỏ</a>
+                    <button type="submit" class="btn btn-primary px-5 shadow fw-bold">
+                        <i class="bi bi-cloud-arrow-up me-2"></i>Lưu & Công bố
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('preview').src = e.target.result;
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}

@@ -1,0 +1,145 @@
+@model Lap3girl.Models.AdminDashboardViewModel
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h2 class="mt-4 mb-4 text-primary fw-bold"><i class="bi bi-speedometer2"></i> Bảng Tổng Hợp Quản Trị</h2>
+
+    <div class="row mb-4">
+        <div class="col-xl-6 col-md-6 mb-4">
+            <div class="card bg-primary text-white shadow h-100 border-0">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-white-50 small fw-bold text-uppercase">Tổng sản phẩm</div>
+                        <div class="fs-2 fw-bold">@Model.TongSoSanPham</div>
+                    </div>
+                    <i class="bi bi-box-seam fs-1 text-white-50"></i>
+                </div>
+                <div class="card-footer d-flex align-items-center justify-content-between small bg-dark bg-opacity-10 border-0">
+                    <a class="text-white stretched-link text-decoration-none" href="/Admin/SanPham">Xem chi tiết</a>
+                    <div class="text-white"><i class="fas fa-angle-right"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6 col-md-6 mb-4">
+            <div class="card bg-success text-white shadow h-100 border-0">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-white-50 small fw-bold text-uppercase">Doanh thu dự kiến</div>
+                        <div class="fs-2 fw-bold">@Model.TongDoanhThu.ToString("N0") ₫</div>
+                    </div>
+                    <i class="bi bi-currency-dollar fs-1 text-white-50"></i>
+                </div>
+                <div class="card-footer d-flex align-items-center justify-content-between small bg-dark bg-opacity-10 border-0">
+                    <a class="text-white stretched-link text-decoration-none" href="/Admin/DonHang">Xem chi tiết</a>
+                    <div class="text-white"><i class="fas fa-angle-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+            <ul class="nav nav-pills card-header-pills" id="adminTab" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active fw-bold me-2" id="sanpham-tab" data-bs-toggle="tab" data-bs-target="#sanpham" type="button">Sản Phẩm</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link fw-bold me-2" id="danhmuc-tab" data-bs-toggle="tab" data-bs-target="#danhmuc" type="button">Danh Mục</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link fw-bold" id="donhang-tab" data-bs-toggle="tab" data-bs-target="#donhang" type="button">Đơn Hàng</button>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body tab-content" id="adminTabContent">
+            
+            @* --- TAB SẢN PHẨM --- *@
+            <div class="tab-pane fade show active" id="sanpham">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Hình ảnh</th>
+                                <th>Tên máy tính</th>
+                                <th>Giá bán</th>
+                                <th>Tồn kho</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach(var sp in Model.SanPhams) {
+                                <tr>
+                                    <td><img src="/images/@sp.HinhAnh" width="60" class="rounded shadow-sm border" onerror="this.src='/images/default.png'" /></td>
+                                    <td class="fw-bold">@sp.TenSanPham</td>
+                                    <td class="text-danger fw-bold">@sp.GiaBan.ToString("N0") VND</td>
+                                    <td><span class="badge @(sp.SoLuongTon > 5 ? "bg-success" : "bg-danger")">@sp.SoLuongTon</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            @* --- TAB DANH MỤC --- *@
+            <div class="tab-pane fade" id="danhmuc">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Mã số</th>
+                                <th>Hình ảnh</th>
+                                <th>Tên danh mục</th>
+                                <th class="text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach(var dm in Model.DanhMucs) {
+                                <tr>
+                                    <td>#@dm.Id</td>
+                                    <td><img src="/images/@dm.HinhAnh" width="50" class="rounded" onerror="this.src='/images/default.png'" /></td>
+                                    <td class="fw-bold text-primary">@dm.TenDanhMuc</td>
+                                    <td class="text-center">
+                                        <a href="/Admin/DanhMuc/Edit/@dm.Id" class="btn btn-sm btn-outline-warning">Sửa</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            @* --- TAB ĐƠN HÀNG --- *@
+            <div class="tab-pane fade" id="donhang">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Ngày đặt</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach(var dh in Model.DonHangs) {
+                                <tr>
+                                    <td class="fw-bold">#@dh.Id</td>
+                                    <td>@dh.NgayDatHang.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td class="text-success fw-bold">@dh.TongTien.ToString("N0") ₫</td>
+                                    <td><span class="badge bg-info text-dark">@dh.TrangThai</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .nav-pills .nav-link.active { background-color: #0d6efd; box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3); }
+    .table thead th { font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; }
+    .card { border-radius: 12px; }
+</style>
